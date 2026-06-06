@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tour de France 2026 Race Guide</title>
+    <meta
+      name="description"
+      content="A visual guide to the 2026 Tour de France route, dates, favourites, and fun facts."
+    />
+    <link rel="preload" href="assets/tour-hero.png" as="image" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Tour de France 2026 home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Tour 2026 Guide</span>
+        </a>
+        <div class="nav-links">
+          <a href="#map">Map</a>
+          <a href="#route">Route</a>
+          <a href="#predictor">Predictor</a>
+          <a href="#favourites">Favourites</a>
+          <a href="#facts">Fun facts</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="race-ticker" aria-label="Race highlights">
+          <span>Grand Depart Barcelona</span>
+          <span>54,450 m vertical</span>
+          <span>Double Alpe d'Huez</span>
+          <span>Paris via Montmartre</span>
+        </div>
+        <p class="eyebrow">July 4-26, 2026</p>
+        <h1>Tour de France 2026</h1>
+        <p class="lede">
+          Barcelona lights the fuse, the Pyrenees arrive early, Alpe d'Huez
+          gets a double appointment, and Paris finishes the show.
+        </p>
+        <div class="hero-actions" aria-label="Page shortcuts">
+          <a class="primary-action" href="#route">Explore route</a>
+          <a class="secondary-action" href="#predictor">Run predictor</a>
+        </div>
+      </div>
+
+      <aside class="race-card" aria-label="Race summary">
+        <div>
+          <span class="stat-value">21</span>
+          <span class="stat-label">stages</span>
+        </div>
+        <div>
+          <span class="stat-value">3,333</span>
+          <span class="stat-label">kilometres</span>
+        </div>
+        <div>
+          <span class="stat-value">54,450m</span>
+          <span class="stat-label">vertical gain</span>
+        </div>
+      </aside>
+      <div class="finish-ribbon" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="overview" aria-label="Race overview">
+        <div class="countdown-panel">
+          <span class="section-kicker">Grand Depart countdown</span>
+          <strong id="countdown">Calculating...</strong>
+          <p>Team time trial through Barcelona on Saturday, July 4.</p>
+        </div>
+        <div class="overview-grid">
+          <article>
+            <span class="metric">8</span>
+            <p>mountain stages, including back-to-back Alpe d'Huez finishes.</p>
+          </article>
+          <article>
+            <span class="metric">2</span>
+            <p>time trials: one opening team test and one individual race.</p>
+          </article>
+          <article>
+            <span class="metric">2</span>
+            <p>rest days, placed after stage 9 and stage 15.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section race-intel" id="intel">
+        <div class="section-heading">
+          <span class="section-kicker">Directeur sportif board</span>
+          <h2>Race intelligence</h2>
+          <p>
+            The short version: this Tour is front-loaded enough to create early
+            nerves, then saves the real punishment for a savage Alpine finale.
+          </p>
+        </div>
+        <div class="intel-grid">
+          <article class="intel-card feature-intel" id="queenStageCard">
+            <span class="section-kicker">Queen stage</span>
+            <h3>Stage 20 owns the race</h3>
+            <p>
+              The final Saturday is the hardest day by climbing load, finishing
+              on Alpe d'Huez after a monster mountain bill.
+            </p>
+          </article>
+          <article class="intel-card">
+            <span class="intel-number" id="totalClimbing">54,450 m</span>
+            <p>Total vertical gain across the route.</p>
+          </article>
+          <article class="intel-card">
+            <span class="intel-number" id="avgStage">159 km</span>
+            <p>Average stage distance, rest days excluded.</p>
+          </article>
+          <article class="intel-card">
+            <span class="intel-number">5</span>
+            <p>Summit finishes: Gavarnie-Gedre, Solaison, Orcieres-Merlette, and Alpe d'Huez twice.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section spotlight" id="spotlight">
+        <div class="section-heading">
+          <span class="section-kicker">Stage cockpit</span>
+          <h2>Tap a stage, read the race</h2>
+          <p>
+            Jump through the route like a team car: distance, elevation,
+            terrain, and a quick tactical read.
+          </p>
+        </div>
+        <div class="spotlight-grid">
+          <div class="stage-selector" id="stageSelector" aria-label="Choose a stage"></div>
+          <article class="spotlight-card" id="stageSpotlight" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section class="section map-section" id="map">
+        <div class="section-heading">
+          <span class="section-kicker">Le parcours</span>
+          <h2>Quick route guide</h2>
+          <p>
+            A fast visual pass from the Catalan coast through the Pyrenees,
+            Massif Central, Vosges, Jura, Alps, and into Paris.
+          </p>
+        </div>
+        <div class="route-map-wrap">
+          <svg class="route-map" viewBox="0 0 980 520" role="img" aria-labelledby="mapTitle mapDesc">
+            <title id="mapTitle">Stylized 2026 Tour de France route map</title>
+            <desc id="mapDesc">
+              Route running from Barcelona to Paris through the Pyrenees, Massif Central, Vosges, Jura, and Alps.
+            </desc>
+            <path class="map-country" d="M290 66 C396 18 557 34 668 95 C785 159 852 270 810 371 C761 492 567 505 420 463 C257 416 171 300 205 194 C219 149 243 96 290 66Z" />
+            <path class="map-spain" d="M108 338 C167 284 258 289 304 344 C345 392 319 466 250 486 C169 510 94 468 82 410 C76 382 84 360 108 338Z" />
+            <path class="map-line" d="M172 405 C216 370 245 346 291 334 C350 319 395 315 424 284 C459 246 442 209 485 189 C528 169 584 198 613 167 C648 129 716 156 747 206 C785 266 750 320 694 341 C647 359 610 362 592 395 C572 431 620 455 679 438 C744 416 787 373 784 325 C781 270 741 231 754 187 C767 139 807 111 842 91" />
+            <g class="map-stop start">
+              <circle cx="172" cy="405" r="13" />
+              <text x="128" y="438">Barcelona</text>
+            </g>
+            <g class="map-stop">
+              <circle cx="292" cy="334" r="9" />
+              <text x="238" y="314">Pyrenees</text>
+            </g>
+            <g class="map-stop">
+              <circle cx="485" cy="189" r="9" />
+              <text x="396" y="170">Massif Central</text>
+            </g>
+            <g class="map-stop">
+              <circle cx="613" cy="167" r="9" />
+              <text x="626" y="154">Vosges</text>
+            </g>
+            <g class="map-stop">
+              <circle cx="592" cy="395" r="9" />
+              <text x="493" y="424">Alps finale</text>
+            </g>
+            <g class="map-stop finish">
+              <circle cx="842" cy="91" r="13" />
+              <text x="800" y="62">Paris</text>
+            </g>
+          </svg>
+          <div class="map-notes">
+            <article>
+              <span>Week 1</span>
+              <h3>Explosive opening</h3>
+              <p>Barcelona team time trial, Montjuic sting, then Pyrenees by stage 3.</p>
+            </article>
+            <article>
+              <span>Week 2</span>
+              <h3>Breakaway country</h3>
+              <p>Rolling central France and Vosges climbs give attackers their theatre.</p>
+            </article>
+            <article>
+              <span>Week 3</span>
+              <h3>Alpine judgement</h3>
+              <p>Solaison, Orcières-Merlette, and two Alpe d'Huez finishes decide the Tour.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="route">
+        <div class="section-heading">
+          <span class="section-kicker">All stages</span>
+          <h2>Route and dates</h2>
+          <p>
+            Filter the 21 stages by terrain. Each card shows distance,
+            elevation gain, and a quick read on how the day should race.
+          </p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter stages by terrain">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="mountains">Mountains</button>
+          <button class="filter" type="button" data-filter="hills">Hills</button>
+          <button class="filter" type="button" data-filter="flat">Flat</button>
+          <button class="filter" type="button" data-filter="tt">Time trials</button>
+        </div>
+
+        <div class="route-list" id="routeList" aria-live="polite"></div>
+      </section>
+
+      <section class="section predictor" id="predictor">
+        <div class="section-heading">
+          <span class="section-kicker">Maillot jaune predictor</span>
+          <h2>Who wins this Tour?</h2>
+          <p>
+            Pick the race character and the model reweights climbing, time
+            trials, team control, aggression, and three-week reliability.
+          </p>
+        </div>
+        <div class="predictor-grid">
+          <div class="predictor-controls" role="group" aria-label="Winner predictor scenarios">
+            <button class="scenario active" type="button" data-scenario="balanced">
+              Balanced Tour
+            </button>
+            <button class="scenario" type="button" data-scenario="mountain">
+              Alpine war
+            </button>
+            <button class="scenario" type="button" data-scenario="tt">
+              Time trial squeeze
+            </button>
+            <button class="scenario" type="button" data-scenario="chaos">
+              Chaos and attacks
+            </button>
+          </div>
+          <div class="prediction-board" id="predictionBoard" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section jerseys" id="jerseys">
+        <div class="section-heading">
+          <span class="section-kicker">Jersey battles</span>
+          <h2>Four races inside the race</h2>
+          <p>
+            Yellow gets the headlines, but green, polka dots, and white each
+            create their own daily pressure.
+          </p>
+        </div>
+        <div class="jersey-grid">
+          <article class="jersey yellow">
+            <span>Maillot jaune</span>
+            <h3>General classification</h3>
+            <p>Pogacar versus Vingegaard is still the headline duel, with Evenepoel and Seixas trying to bend the script.</p>
+          </article>
+          <article class="jersey green">
+            <span>Maillot vert</span>
+            <h3>Points classification</h3>
+            <p>Seven flat stages keep sprinters interested, but rolling days make consistency just as valuable as top speed.</p>
+          </article>
+          <article class="jersey polka">
+            <span>Maillot a pois</span>
+            <h3>Mountains classification</h3>
+            <p>Eight mountain stages and five summit finishes mean breakaway climbers can build a proper campaign.</p>
+          </article>
+          <article class="jersey white">
+            <span>Maillot blanc</span>
+            <h3>Young rider classification</h3>
+            <p>Seixas and Ayuso make this more than a side quest if the GC fireworks start early.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split" id="favourites">
+        <div class="section-heading sticky-copy">
+          <span class="section-kicker">Yellow jersey watch</span>
+          <h2>Favourites and wild cards</h2>
+          <p>
+            The top tier still looks brutally simple: Pogačar and Vingegaard.
+            Behind them, the race becomes a fascinating mix of time trial power,
+            mountain depth, youth, and team tactics.
+          </p>
+        </div>
+        <div class="rider-grid" id="riderGrid"></div>
+      </section>
+
+      <section class="section" id="facts">
+        <div class="section-heading">
+          <span class="section-kicker">Race texture</span>
+          <h2>Fun facts</h2>
+        </div>
+        <div class="fact-grid">
+          <article class="fact feature">
+            <span>01</span>
+            <h3>Spain starts the party</h3>
+            <p>
+              The Grand Depart begins in Barcelona, making the opening weekend
+              a Catalan showcase before the race crosses toward France.
+            </p>
+          </article>
+          <article class="fact">
+            <span>02</span>
+            <h3>Montjuic can sting</h3>
+            <p>
+              Stage 2 finishes around Barcelona's city hill, where late climbing
+              can punish riders who expected a gentle city finale.
+            </p>
+          </article>
+          <article class="fact">
+            <span>03</span>
+            <h3>Alpe d'Huez twice</h3>
+            <p>
+              Stages 19 and 20 both finish on the legendary climb, a rare double
+              dose of one of cycling's loudest amphitheatres.
+            </p>
+          </article>
+          <article class="fact">
+            <span>04</span>
+            <h3>Early Pyrenees</h3>
+            <p>
+              The mountains arrive on stage 3, so contenders may have to show
+              form before the race has even settled into its rhythm.
+            </p>
+          </article>
+          <article class="fact">
+            <span>05</span>
+            <h3>Paris gets punchy</h3>
+            <p>
+              The final day returns to Paris with Montmartre flavour, so it is
+              not simply a sleepy ceremonial roll-in.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sources" aria-label="Sources">
+        <h2>Sources checked</h2>
+        <p>
+          Route, dates, distances, and profiles cross-checked against
+          <a href="https://www.letour.fr/en/overall-route">letour.fr</a>,
+          <a href="https://www.cyclingstage.com/tour-de-france-2026-route/">Cyclingstage</a>,
+          <a href="https://cyclingfantasy.cc/en/race/tour-de-france/2026/stages">Cycling Fantasy</a>,
+          and current contender reporting from
+          <a href="https://www.cyclingnews.com/races/tour-de-france-2026/preview/">Cyclingnews</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Unofficial fan guide. Built for fast scanning before the flag drops.</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+  </body>
+</html>
